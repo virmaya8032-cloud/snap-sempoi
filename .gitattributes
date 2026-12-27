@@ -1,2 +1,2 @@
-# kekalkan fail tepat seperti asal (build menyemak hash src)
+# keep files byte-for-byte (the build checks a hash of src)
 * -text
