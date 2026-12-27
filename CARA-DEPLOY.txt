@@ -1,0 +1,35 @@
+SNAP SEMPOI - CARA KEMAS KINI & DEPLOY (v2.2.0 ke atas)
+
+KOD SUMBER (edit di sini sahaja, JANGAN edit public\ - ia dijana semula):
+   src\index.html          rangka HTML
+   src\styles.css          tema (mod cerah & gelap ikut peranti)
+   src\i18n.js             semua teks BM & EN
+   src\app.js              kod app
+   src\sw.js               service worker (guna tanpa internet)
+   src\manifest.webmanifest
+   src\icons\              ikon (jana semula: python src\brand\make-icons.py)
+   src\build.js            skrip build
+
+LANGKAH:
+1. Naikkan "version" dalam package.json (contoh 2.2.0 -> 2.2.1).
+   Versi yang sama TIDAK boleh dibina semula dengan kandungan berbeza.
+2. Klik dua kali DEPLOY.bat -> tekan Enter (= projek empty-da840).
+   DEPLOY.bat akan:
+     - build src\ -> public\ (versi & tarikh diisi automatik),
+     - simpan salinan ke backup\snap-sempoi-<versi>\,
+     - tambah satu baris dalam backup\SENARAI-VERSI.txt,
+     - deploy Hosting ke Firebase.
+3. Semak https://empty-da840.web.app/version.json -> mesti versi baharu.
+
+UJI DI PC DAHULU (pilihan):
+   node src\build.js --dev
+   firebase serve --only hosting --port 5050
+   buka http://localhost:5050
+
+DI IPHONE / ANDROID:
+   App akan tunjuk jalur "Versi baharu vX tersedia [Kemas kini]" -> tekan Kemas kini.
+   Ketik logo di atas untuk semak versi semasa. Versi & tarikh juga di bahagian bawah skrin.
+   Jika ikon skrin utama masih logo lama: padam shortcut lama, buka
+   https://empty-da840.web.app di Safari -> Kongsi -> "Tambah ke Skrin Utama".
+
+PROJEK FIREBASE: empty-da840 (ditetapkan dalam .firebaserc)

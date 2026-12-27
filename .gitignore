@@ -1,0 +1,15 @@
+node_modules/
+# dijana oleh: node src/build.js
+public/
+# salinan setiap versi, disimpan di komputer sahaja
+backup/
+.firebase/
+*.log
+# rahsia: jangan sesekali dimuat naik
+.env*
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*serviceAccount*.json

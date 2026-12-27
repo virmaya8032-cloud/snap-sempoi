@@ -1,0 +1,13 @@
+{
+  "name": "snap-sempoi",
+  "version": "2.6.1",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.js",
+    "dev": "node src/build.js --dev && firebase serve --only hosting --port 5050",
+    "icons": "python src/brand/make-icons.py"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  }
+}

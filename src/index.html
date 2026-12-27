@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070C18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF4FD" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Snap Sempoi — hasilkan kolaj gambar dalam beberapa saat. Make photo collages in seconds.">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=__VERSION__">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=__VERSION__">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=__VERSION__">
+<link rel="manifest" href="manifest.webmanifest?v=__VERSION__">
+<meta property="og:title" content="Snap Sempoi">
+<meta property="og:description" content="Hasilkan kolaj gambar dalam beberapa saat. Make photo collages in seconds.">
+<meta property="og:image" content="https://empty-da840.web.app/icons/og-image.png?v=__VERSION__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Snap Sempoi">
+<title>Snap Sempoi</title>
+<link rel="preload" href="fonts/__NUNITO__" as="font" type="font/woff2" crossorigin>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body class="empty">
+<div id="brandbg" aria-hidden="true">
+  <svg class="c1" viewBox="0 0 460 460"><defs>
+    <linearGradient id="bgF" x1="0" y1="0" x2=".62" y2=".62"><stop offset="0" class="f0"/><stop offset=".55" class="f1"/><stop offset="1" class="f2"/></linearGradient>
+    <linearGradient id="bgR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" class="r0"/><stop offset=".45" class="r1"/><stop offset="1" class="r0"/></linearGradient>
+    <linearGradient id="bgG" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B010" stop-opacity="0"/><stop offset=".3" stop-color="#E79A0C"/><stop offset=".52" stop-color="#FFE27A"/><stop offset=".75" stop-color="#E79A0C"/><stop offset="1" stop-color="#F0B010" stop-opacity="0"/></linearGradient>
+    <filter id="bgB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <path d="M400 0C230 40 70 170 0 400" class="halo" filter="url(#bgB)"/><path d="M0 0H400C230 40 70 170 0 400Z" fill="url(#bgF)"/><path d="M400 0C230 40 70 170 0 400" fill="none" stroke="url(#bgR)" stroke-width="2.5"/></svg>
+  <svg class="c2" viewBox="0 0 460 460"><path d="M400 0C230 40 70 170 0 400" class="halo" filter="url(#bgB)"/><path d="M0 0H400C230 40 70 170 0 400Z" fill="url(#bgF)"/><path d="M400 0C230 40 70 170 0 400" fill="none" stroke="url(#bgR)" stroke-width="2.5"/><path d="M456 8C290 66 118 212 38 442C132 226 302 86 456 8Z" fill="url(#bgG)"/></svg>
+</div>
+<canvas id="ambient" width="24" height="24" aria-hidden="true"></canvas>
+<div id="splash"><img src="icons/logo-512.png?v=__VERSION__" alt="Snap Sempoi"><span data-i18n="tagline">Hasilkan kolaj dalam beberapa saat</span></div>
+<header>
+  <h1><button id="brand" type="button" data-i18n-aria="brandAria"><img src="icons/logo-192.png?v=__VERSION__" alt=""><b>Snap <span>Sempoi</span></b></button></h1>
+  <div class="hbtns">
+    <button class="btn" id="langBtn" type="button" data-i18n="langBtn" data-i18n-aria="langAria">EN</button>
+    <button class="btn" id="addBtn" data-i18n="new">Baharu</button>
+    <button class="btn primary" id="saveBtn" data-i18n="save">Simpan</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div id="stagebar">
+    <button class="ib" id="undoBtn" data-i18n-aria="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="ib" id="redoBtn" data-i18n-aria="redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+    <div class="sp"></div>
+    <button class="pill" id="galBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span id="galLabel">Kolaj Saya</span></button>
+  </div>
+  <div id="start">
+    <div class="hero">
+      <div class="art" aria-hidden="true">
+        <i class="t1"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27306B"/><stop offset=".45" stop-color="#C9507A"/><stop offset=".66" stop-color="#FFB45C"/></linearGradient></defs><rect width="200" height="200" fill="url(#ga)"/><circle cx="104" cy="112" r="25" fill="#FFE9A8"/><path d="M-60 132q34-34 70-12t62 12z" fill="#5B2F63"/><path d="M130 132q30-24 58-10t80 10z" fill="#48275A"/><path d="M-60 131h320v90h-320z" fill="#2B2457"/><path d="M84 139h42M76 148h56M90 157h30M82 167h46M95 177h20" stroke="#FFC979" stroke-width="3" stroke-linecap="round"/><path d="M40 158q14 9 30 0l-4 8h-22zM54 156v-24l12 20z" fill="#140F33"/></svg></i>
+        <i class="t2"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect x="-60" y="-60" width="320" height="320" fill="#0F6B5C"/><path d="M-20 170q50-70 120-60-20 80-120 60zM220 40q-70-10-110 50 70 30 110-50z" fill="#0A4F45"/><g fill="#E8344A"><ellipse cx="100" cy="58" rx="31" ry="40"/><ellipse cx="100" cy="58" rx="31" ry="40" transform="rotate(72 100 100)"/><ellipse cx="100" cy="58" rx="31" ry="40" transform="rotate(144 100 100)"/><ellipse cx="100" cy="58" rx="31" ry="40" transform="rotate(216 100 100)"/><ellipse cx="100" cy="58" rx="31" ry="40" transform="rotate(288 100 100)"/></g><circle cx="100" cy="100" r="19" fill="#9E1230"/><path d="M100 100q24-12 46-38" stroke="#FFD9A0" stroke-width="6" stroke-linecap="round" fill="none"/><g fill="#FFC72E"><circle cx="147" cy="59" r="6"/><circle cx="137" cy="64" r="5"/><circle cx="146" cy="72" r="5"/><circle cx="133" cy="76" r="4"/></g></svg></i>
+        <i class="t3"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect x="-60" y="-60" width="320" height="320" fill="#E9C9A0"/><path d="M-60 40h320M-60 120h320M-60 190h320" stroke="#D9B283" stroke-width="3"/><circle cx="100" cy="104" r="66" fill="#C99A68"/><circle cx="98" cy="100" r="66" fill="#FFF8EC"/><circle cx="98" cy="100" r="45" fill="#F0E2CC"/><circle cx="98" cy="100" r="40" fill="#8A4F27"/><path d="M98 126c-30-18-26-42-11-42 7 0 11 7 11 7s4-7 11-7c15 0 19 24-11 42z" fill="#F6DDB8"/><rect x="152" y="90" width="34" height="18" rx="9" fill="#FFF8EC"/></svg></i>
+        <i class="t4"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect x="-60" y="-60" width="320" height="320" fill="#8FD0F5"/><circle cx="150" cy="46" r="19" fill="#FFF3C4"/><path d="M-60 140L30 58l34 34 40-48 70 82 90-20v160H-60z" fill="#3E7FC4"/><path d="M104 44l24 28-15-3-9 9-10-9-12 1z" fill="#fff"/><path d="M-60 150q60-34 130-8t190-10v130H-60z" fill="#2B9C6A"/><path d="M-60 178q90-28 170-4t150-8v100H-60z" fill="#1C7A55"/></svg></i>
+      </div>
+      <h2 data-i18n="startTitle">Hasilkan kolaj</h2>
+      <p data-i18n-html="startSteps"></p>
+    <button class="btn primary big" id="startBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-i18n="homeNew">Kolaj Baharu</span>
+    </button>
+    <p class="hstyle" id="homeStyle" hidden><span data-i18n="styleKept">Gaya terakhir anda akan dipakai</span> · <button type="button" class="hlink" id="styleReset" data-i18n="styleReset">Set semula</button></p>
+    </div>
+    <div class="hside">
+    <div class="hcwrap" id="homeContWrap" hidden>
+      <button class="hcont" id="homeCont" type="button">
+        <img id="homeContImg" alt="">
+        <span class="hct"><b data-i18n="homeContinue">Sambung kolaj terakhir</b><small id="homeContMeta"></small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="hdel" id="homeContDel" type="button" data-i18n-aria="delCollage">✕</button>
+    </div>
+    <section class="hsec" id="homeRecentSec" hidden>
+      <div class="hhead"><h3 data-i18n="myCollages">Kolaj Saya</h3><button type="button" class="hlink" id="homeAll" data-i18n="seeAll">Lihat semua</button></div>
+      <div class="hrow" id="homeRecent"></div>
+    </section>
+    <section class="hsec">
+      <div class="hhead"><h3 data-i18n="quickTitle">Mula pantas</h3></div>
+      <div class="hquick">
+        <button type="button" class="hq" id="qStory"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M9.5 5.5h2M13.5 5.5h1"/><path d="M12 10.5v5M9.5 13h5"/></svg><b data-i18n="qStory">Story / Status 9:16</b></button>
+        <button type="button" class="hq" id="qGreet" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/><circle cx="12" cy="12" r="1.6"/></svg><b data-i18n="qGreet">Ucapan perayaan</b></button>
+        <button type="button" class="hq" id="qBA"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="M12 2.5v19M8.5 10L6.5 12l2 2M15.5 10l2 2-2 2"/></svg><b data-i18n="qBA">Sebelum / Selepas</b></button>
+      </div>
+      <div class="hrow" id="qGreetList" hidden></div>
+    </section>
+    <div class="install" id="iosTip" hidden>
+      <span data-i18n-html="iosTip"></span>
+      <button class="x" type="button" data-close-install data-i18n-aria="close">✕</button>
+    </div>
+    <div class="install" id="installBox" hidden>
+      <span data-i18n="installText">Pasang Snap Sempoi di peranti ini untuk buka dengan pantas.</span>
+      <button class="btn primary" id="installBtn" type="button" data-i18n="installBtn">Pasang app</button>
+      <button class="x" type="button" data-close-install data-i18n-aria="close">✕</button>
+    </div>
+    </div>
+  </div>
+  <canvas id="cv" role="img" data-i18n-aria="canvasAria"></canvas>
+</main>
+
+<div id="cellbar" role="toolbar" data-i18n-aria="cellbarAria">
+  <button class="cbtn" id="cReplace"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span data-i18n="replace">Ganti</span></button>
+  <button class="cbtn" id="cSwap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg><span data-i18n="swap">Tukar</span></button>
+  <button class="cbtn" id="cRotate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span data-i18n="rotate">Putar</span></button>
+  <button class="cbtn" id="cFlip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span data-i18n="flip">Cermin</span></button>
+  <button class="cbtn" id="cFilter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/></svg><span data-i18n="filter">Penapis</span></button>
+  <button class="cbtn" id="cDel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="delete">Padam</span></button>
+  <label class="zoomwrap" id="zoomWrap"><span data-i18n="zoom">Zum</span><input type="range" id="cZoom" min="1" max="4" step="0.01" value="1"></label>
+</div>
+
+<div id="panel">
+  <div class="pane active" id="p-layout"><div class="scroller" id="layouts"></div></div>
+  <div class="pane" id="p-ratio"><div class="scroller" id="ratios"></div></div>
+  <div class="pane" id="p-filter">
+    <div class="row" style="margin-top:0"><div class="seg" id="fScope"><button data-s="one" data-i18n="thisPhoto">Gambar ini</button><button data-s="all" data-i18n="allPhotos">Semua gambar</button></div></div>
+    <div class="scroller" id="presetList"></div>
+    <div class="row"><label for="fBright" data-i18n="brightness">Kecerahan</label><input type="range" id="fBright" min="-100" max="100" value="0"><output id="fBrightO">0</output></div>
+    <div class="row"><label for="fContrast" data-i18n="contrast">Kontras</label><input type="range" id="fContrast" min="-100" max="100" value="0"><output id="fContrastO">0</output></div>
+    <div class="row"><label for="fSat" data-i18n="saturation">Ketepuan</label><input type="range" id="fSat" min="-100" max="100" value="0"><output id="fSatO">0</output></div>
+    <div class="row"><label for="fWarm" data-i18n="warmth">Kehangatan</label><input type="range" id="fWarm" min="-100" max="100" value="0"><output id="fWarmO">0</output></div>
+    <div class="row"><button class="btn" id="fReset" data-i18n="resetFilter">Set semula penapis</button></div>
+  </div>
+  <div class="pane" id="p-border">
+    <div class="row" id="gapRow"><label for="gap" data-i18n="spacing">Jarak</label><input type="range" id="gap" min="0" max="60" value="12"><output id="gapO">12</output></div>
+    <div class="row"><label for="rad" data-i18n="corners">Bucu</label><input type="range" id="rad" min="0" max="50" value="8"><output id="radO">8</output></div>
+    <div class="row"><label for="shadow" data-i18n="shadow">Bayang</label><input type="range" id="shadow" min="0" max="30" value="0"><output id="shadowO">0</output></div>
+    <div class="row"><label for="frameW" data-i18n="frameLine">Garis bingkai</label><input type="range" id="frameW" min="0" max="40" value="0"><output id="frameWO">0</output></div>
+    <div class="lab" data-i18n="frameColour">Warna bingkai</div>
+    <div class="scroller" id="frameSw"></div>
+  </div>
+  <div class="pane" id="p-bg">
+    <div class="lab" data-i18n="colour">Warna</div>
+    <div class="scroller" id="swatches"></div>
+    <div class="lab" data-i18n="pattern">Corak</div>
+    <div class="scroller" id="patList"></div>
+    <div class="lab" data-i18n="blurPhoto">Kaburkan gambar</div>
+    <div class="scroller" id="blurList"></div>
+  </div>
+  <div class="pane" id="p-text">
+    <div id="tEmpty">
+      <button class="btn primary" id="tAdd" data-i18n="addText">+ Tambah Teks</button>
+      <span data-i18n="textHint">Seret teks ke mana-mana · seret bucu ⤡ (atau cubit) untuk ubah saiz &amp; putar</span>
+      <div class="lab" data-i18n="tplTitle">Templat sedia (ketik untuk tambah)</div>
+      <div class="scroller" id="tplList"></div>
+    </div>
+    <div id="tEdit" hidden>
+      <div class="trow">
+        <textarea id="tInput" rows="2" data-i18n-ph="textPh" data-i18n-aria="textAria"></textarea>
+        <div class="tcol"><button class="btn primary" id="tDone" data-i18n="done">Siap</button><button class="btn" id="tAdd2" data-i18n="newText">+ Baharu</button></div>
+      </div>
+      <div class="subtabs" id="subtabs">
+        <button data-s="font" class="on" data-i18n="font">Fon</button><button data-s="color" data-i18n="colour">Warna</button><button data-s="stroke" data-i18n="outline">Garis luar</button><button data-s="label" data-i18n="label">Label</button><button data-s="style" data-i18n="style">Gaya</button>
+      </div>
+      <div class="sub on" id="s-font"><div class="scroller" id="fontList"></div></div>
+      <div class="sub" id="s-color"><div class="scroller" id="colText"></div></div>
+      <div class="sub" id="s-stroke"><div class="scroller" id="colStroke"></div></div>
+      <div class="sub" id="s-label"><div class="scroller" id="colLabel"></div></div>
+      <div class="sub" id="s-style">
+        <div class="row" style="margin:2px 2px 8px;flex-wrap:wrap">
+          <div class="seg" id="alignSeg"><button data-a="left" data-i18n-aria="alignLeft">⟸</button><button data-a="center" data-i18n-aria="alignCentre">☰</button><button data-a="right" data-i18n-aria="alignRight">⟹</button></div>
+          <div class="seg"><button id="tShadow" data-i18n="shadow">Bayang</button><button id="tDel" style="color:var(--danger)" data-i18n="delete">Padam</button></div>
+        </div>
+        <div class="row" style="margin:0 2px 4px"><label for="tSize" style="width:auto" data-i18n="size">Saiz</label><input type="range" id="tSize" min="20" max="400" value="90"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="p-blur">
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:0" id="bAdd">
+      <button class="btn primary" data-m="blur" data-i18n="addBlur">+ Kabur</button><button class="btn primary" data-m="pixel" data-i18n="addPixel">+ Piksel</button><button class="btn primary" data-m="bar" data-i18n="addBar">+ Bar hitam</button>
+    </div>
+    <p class="note" id="bHint" data-i18n="blurHint">Tambah kotak, kemudian seret ke atas muka, nombor plat atau apa-apa yang peribadi. Ubah saiz &amp; putar dengan ⤡ atau cubit.</p>
+    <div id="bEdit" hidden>
+      <div class="row" style="flex-wrap:wrap">
+        <div class="seg" id="bMode"><button data-v="blur" data-i18n="modeBlur">Kabur</button><button data-v="pixel" data-i18n="modePixel">Piksel</button><button data-v="bar" data-i18n="modeBar">Bar</button></div>
+        <div class="seg" id="bShape"><button data-v="rect" data-i18n-aria="rect">▭</button><button data-v="circle" data-i18n-aria="circle">◯</button></div>
+      </div>
+      <div class="row" id="bStrRow"><label for="bStr" data-i18n="strength">Kekuatan</label><input type="range" id="bStr" min="1" max="10" step="1" value="5"><output id="bStrO">5</output></div>
+      <div class="row"><label for="bAr" data-i18n="height">Tinggi</label><input type="range" id="bAr" min="0.2" max="3" step="0.05" value="0.6"></div>
+      <div class="row"><div class="seg"><button id="bDup" data-i18n="copy">Salin</button><button id="bDone" data-i18n="done">Siap</button><button id="bDel" style="color:var(--danger)" data-i18n="delete">Padam</button></div></div>
+    </div>
+  </div>
+  <div class="pane" id="p-sticker">
+    <div id="stkSel" hidden><span data-i18n="stickerSel">Pelekat dipilih — seret, ubah saiz/putar dengan ⤡</span>
+      <div class="seg"><button id="sDup" data-i18n="copy">Salin</button><button id="sShadow" data-i18n="shadow">Bayang</button><button id="sDel" style="color:var(--danger)" data-i18n="delete">Padam</button></div></div>
+    <div class="subtabs" id="stkTabs"></div>
+    <div class="scroller" id="stkList"></div>
+  </div>
+</div>
+
+<nav id="tabs" data-i18n-aria="toolsAria">
+  <button class="active" data-t="layout" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h9"/></svg><span data-i18n="tabLayout">Susun</span></button>
+  <button data-t="ratio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg><span data-i18n="tabRatio">Nisbah</span></button>
+  <button data-t="filter" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/></svg><span data-i18n="tabFilter">Penapis</span></button>
+  <button data-t="border" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg><span data-i18n="tabBorder">Bingkai</span></button>
+  <button data-t="bg" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span data-i18n="tabBg">Latar</span></button>
+  <button data-t="text" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span data-i18n="tabText">Teks</span></button>
+  <button data-t="blur" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14h.01M12 16h.01M15 13h.01M12 12h.01"/></svg><span data-i18n="tabBlur">Kabur</span></button>
+  <button data-t="sticker" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><span data-i18n="tabSticker">Pelekat</span></button>
+</nav>
+
+<footer>
+  <p id="footVer">Snap Sempoi v__VERSION__</p>
+  <p id="footCopy">© __YEAR__ Veramuthutimrayan / KerjaSempoi · Hak cipta terpelihara.</p>
+</footer>
+
+<input type="file" id="fileMulti" accept="image/*" multiple hidden>
+<input type="file" id="fileOne" accept="image/*" hidden>
+
+<div id="picker" class="sheetwrap"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <div class="grab"></div>
+  <h2 id="pickTitle">Pilih kolaj</h2>
+  <p data-i18n="pickHint">Ketik susun atur. Anda masih boleh menukarnya kemudian di tab Susun.</p>
+  <div id="pickGrid"></div>
+  <button class="btn" id="pickCancel" data-i18n="cancel">Batal</button>
+</div></div>
+
+<div id="gallery" class="sheetwrap"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="galTitle">
+  <div class="grab"></div>
+  <h2 id="galTitle" data-i18n="myCollages">Kolaj Saya</h2>
+  <p data-i18n="galHint">Disimpan dalam peranti ini. Ketik satu untuk buka dan teruskan menyunting.</p>
+  <div id="galGrid"></div>
+  <button class="btn primary" id="galNew" data-i18n="newCollage">+ Kolaj Baharu</button>
+  <button class="btn" id="galClose" data-i18n="close">Tutup</button>
+</div></div>
+
+<div id="saveSheet" class="sheetwrap"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+  <div class="grab"></div>
+  <h2 id="saveTitle" data-i18n="saveTitle">Simpan kolaj</h2>
+  <p data-i18n="saveHint">Pilih kualiti, kemudian simpan ke Foto.</p>
+  <div class="qseg" id="qSeg">
+    <button data-q="1080"><span data-i18n="qStd">Biasa</span><small>1080 px</small></button>
+    <button data-q="2160">HD<small>2160 px</small></button>
+    <button data-q="3840">Ultra 4K<small>3840 px</small></button>
+  </div>
+  <div class="lab" data-i18n="format">Format fail</div>
+  <div class="qseg" id="fmtSeg" style="grid-template-columns:repeat(2,1fr)">
+    <button data-f="jpg" data-i18n="fmtJpg">JPG (kecil)</button>
+    <button data-f="png" data-i18n="fmtPng">PNG (tajam)</button>
+  </div>
+  <button class="btn" id="storyBtn" style="width:100%;margin-bottom:10px" data-i18n="storyBtn">Saiz Story / Status 9:16</button>
+  <label class="toggle"><input type="checkbox" id="wmToggle"><span data-i18n="watermark">Tambah tera air Snap Sempoi</span></label>
+  <button class="btn primary big" id="doSave" style="width:100%;margin-top:12px" data-i18n="saveToPhotos">Simpan ke Foto</button>
+  <button class="btn" id="saveCancel" data-i18n="cancel">Batal</button>
+</div></div>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <img id="outImg" data-i18n-alt="resultAlt" alt="">
+  <p id="modalMsg" data-i18n="modalMsg"></p>
+  <button class="btn primary" id="closeModal" data-i18n="close">Tutup</button>
+</div>
+<div id="busy" hidden role="alertdialog" aria-modal="true" aria-labelledby="busyMsg">
+  <div class="box"><div class="spin" aria-hidden="true"></div><span id="busyMsg"></span><button class="btn" id="busyCancel" data-i18n="cancel">Batal</button></div>
+</div>
+<div id="updbar" hidden role="status"><span id="updMsg"></span><button class="btn primary" id="updBtn" data-i18n="update">Kemas kini</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+//__JS__
+</script>
+</body>
+</html>
